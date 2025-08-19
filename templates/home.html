@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <meta charset="UTF-8">
+    <title>My website</title>
+
+
+</head>
+<body>
+
+<h1>Welcome to my Colour Palette Generator!</h1>
+
+<p>Click on the "Choose File" button to upload a file:</p>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="file" name="image">
+    <button type="submit">Send</button>
+</form>
+
+{% if image_path %}
+    <img src="{{ image_path }}" alt="Poza încărcată" style="max-width:200px; height:auto; border:1px solid #ccc;">
+{% endif %}
+
+{% if plot_path %}
+    <img src="{{ plot_path }}" alt="Palette" style="max-width:200px; height:auto; border:1px solid #ccc;">
+{% endif %}
+{% if colour_list %}
+    <div class="palette-container">
+        {% for color in colour_list %}
+            <div class="palette-color" style="background-color: {{ color }};">
+                {{ color }}
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+
+
+
+
+</body>
+</html>

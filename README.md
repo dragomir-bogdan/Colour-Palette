@@ -1,0 +1,1 @@
+This is a simple web app that extracts the main colors from an uploaded image and displays them as a palette. The app was straightforward to implement overall, but handling the color codes, saving the image, and sending it correctly to the webpage was a bit tricky.
